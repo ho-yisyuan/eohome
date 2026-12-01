@@ -150,11 +150,13 @@ h4 .h4highlight {
     gap: 30px;
     padding: 0 0 16px;
     scroll-padding-left: 0px;
-    scrollbar-width: none;
   }
-  .class-list::-webkit-scrollbar {
-    display: none;
-  }
+}
+.class-list {
+  scrollbar-width: none;
+}
+.class-list::-webkit-scrollbar {
+  display: none;
 }
 
 .class-card {

@@ -125,13 +125,13 @@ h4 {
     gap: 30px;
     padding: 0 0 16px;
     scroll-padding-left: 0px;
+  }
 
-    // 隱藏橫向捲軸條
-    scrollbar-width: none;
+  // 隱藏橫向捲軸條
+  scrollbar-width: none;
 
-    &::-webkit-scrollbar {
-      display: none;
-    }
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -274,6 +274,7 @@ h4 {
     @include mobile {
       left: 35px;
     }
+
     img {
       transform: scaleX(-1); //鏡像翻轉
     }
