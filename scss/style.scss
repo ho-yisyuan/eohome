@@ -178,12 +178,14 @@
       padding: 12px;
     }
       h5{
-        font-weight: 200; 
+        font-family: "Noto Sans TC", sans-serif;
+        font-weight: 300; 
         font-size: 1.5rem;
         color: $color-grey;
       }
       p{
-        font-weight: 100; 
+        font-family: "Noto Sans TC", sans-serif;
+        font-weight: 200; 
         font-size: 0.875rem;
         color: $color-grey;
         margin-top: 0px;

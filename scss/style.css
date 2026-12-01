@@ -228,12 +228,14 @@ h4 .h4highlight {
   }
 }
 .class-card_body h5 {
-  font-weight: 200;
+  font-family: "Noto Sans TC", sans-serif;
+  font-weight: 300;
   font-size: 1.5rem;
   color: #515151;
 }
 .class-card_body p {
-  font-weight: 100;
+  font-family: "Noto Sans TC", sans-serif;
+  font-weight: 200;
   font-size: 0.875rem;
   color: #515151;
   margin-top: 0px;
