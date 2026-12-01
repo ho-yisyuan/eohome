@@ -308,4 +308,46 @@ h4 .h4highlight {
   .class-arrow--next {
     right: 35px;
   }
+}
+
+.icon-container {
+  display: column;
+  justify-content: space-between;
+  align-items: center;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("../img/iconbg.jpg");
+  position: relative;
+}
+.icon-container .icon-text {
+  color: #FFFFFF;
+}
+@media (max-width: 576px) {
+  .icon-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+  }
+}
+
+.icon {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(16px, 2.5vw, 32px);
+  justify-items: center;
+}
+@media (max-width: 576px) {
+  .icon {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 12px;
+  }
+}
+.icon .icon-item {
+  text-align: center;
+}
+.icon .icon-item img {
+  width: clamp(50px, 7vw, 100px);
+  height: auto;
+  margin-bottom: 12px;
+  display: block;
 }/*# sourceMappingURL=style.css.map */
