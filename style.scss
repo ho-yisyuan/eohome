@@ -1,0 +1,197 @@
+@use 'reset';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+
+/* 輪播圖圓點 */
+  .carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 0;
+    margin: 10px;
+    opacity: .5;
+  }
+
+  .carousel-indicators .active {
+    opacity: 1;
+  }
+
+  body{
+    background-color: #ffffff;
+  h4,h5,p{
+     font-family: "Taipei Sans TC Beta", "Taipei Sans TC", sans-serif;
+    }
+  }
+
+  .bgclasscard{
+    position: relative; //基準框
+    padding: 5rem 0;
+    @include tablet {
+      padding: 3rem 0;
+    }
+    z-index: -1;
+
+  .container-fluid {
+    position: relative;
+    z-index: 2;// 強制讓卡片區圖層高於背景圖
+  }
+
+  //獨立控制
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 765px;
+    @include tablet {
+      height: 350px;
+    }
+  
+    background-image: url('../img/bg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 1rem 0;
+    z-index: -1;      // 關鍵：把背景圖退到最底層，讓標題和卡片穩穩疊在它上面
+    }
+   }
+
+  h1{
+    font-family: "Noto Serif TC", serif;
+    font-weight: 500; 
+    font-size: 3rem;
+    margin: 0 auto 4rem;
+    text-align: center;
+    color: $color-brown-dark;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    .h1highlight{
+      color: $color-brown-bright;
+    }
+
+    @include tablet {
+      font-size: 1.375rem;
+      margin: 0 auto 1rem;
+      padding: 0 40px; // 確保手機版左右不會貼死螢幕邊緣
+    }
+  }
+
+  h4 {
+    font-family: "Noto Sans TC", sans-serif;
+    font-weight: 200; 
+    font-size: 1.5rem;
+    text-align: left;
+    width: fit-content;
+    margin: 0 auto 0;
+    padding: 0 40px;
+    color: $color-grey;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    .h4highlight{
+      color: $color-White;
+    }
+    @include tablet {
+      font-size: 1rem;
+      margin: 0 auto;
+    }
+  }
+
+  //課程卡片
+  .class-container {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+
+    @include laptop {
+    margin: 0 auto 0;
+    padding: 0 80px;
+    }
+    @include mobile {
+      margin-top: 0;
+      padding: 0 55px;
+    }
+  }
+
+  .class-list{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 76px;
+
+    @include laptop {
+    gap: 24px;
+    }
+
+    @include mobile {
+      flex-wrap: nowrap;//手機版：強制不換行
+      justify-content: flex-start;//滑動軌道靠左對齊
+      overflow-x: auto;//左右滑動
+      gap: 30px;
+      padding: 0 0 16px;
+      scroll-padding-left: 24px;
+
+    // 隱藏橫向捲軸條
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    }
+  }
+
+  .class-card{
+    width: calc((100% - 153px) / 3);
+    background-color: $color-White;
+    display: flex;
+    flex-direction: column;
+
+    @include laptop {
+    width: calc((100% - 49px) / 3);
+    }
+    @include mobile {
+    flex-shrink: 0;
+    width: calc((50% - 15px));
+    }
+
+    &_img{
+      width: 100%;
+      aspect-ratio: 378 / 525;
+      object-fit: cover;
+      overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    }
+    &_body{
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      @include mobile {
+      padding: 12px;
+    }
+      h5{
+        font-family: "Noto Sans TC", sans-serif;
+        font-weight: 300; 
+        font-size: 1.5rem;
+        color: $color-grey;
+      }
+      p{
+        font-family: "Noto Sans TC", sans-serif;
+        font-weight: 200; 
+        font-size: 0.875rem;
+        color: $color-grey;
+        margin-top: 0px;
+      }
+    }
+  }
+  
+
+
