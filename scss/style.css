@@ -109,7 +109,6 @@ h1 .h1highlight {
 }
 @media (max-width: 768px) {
   h1 {
-    font-weight: 500;
     font-size: 1.375rem;
     margin: 0 auto 1rem;
     padding: 0 40px;
@@ -117,7 +116,8 @@ h1 .h1highlight {
 }
 
 h4 {
-  font-weight: 100;
+  font-family: "Noto Sans TC", sans-serif;
+  font-weight: 200;
   font-size: 1.5rem;
   text-align: left;
   width: -moz-fit-content;
@@ -134,7 +134,6 @@ h4 .h4highlight {
 @media (max-width: 768px) {
   h4 {
     font-size: 1rem;
-    font-weight: 200;
     margin: 0 auto;
   }
 }
