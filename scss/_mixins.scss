@@ -1,0 +1,20 @@
+// 一般筆電過渡斷點
+@mixin laptop {
+  @media (max-width: 1500px) {
+    @content;
+  }
+}
+
+// 平板以下 (768px)
+@mixin tablet {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+// 手機尺寸 (576px)
+@mixin mobile {
+  @media (max-width: 576px) {
+    @content;
+  }
+}
