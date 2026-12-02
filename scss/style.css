@@ -226,7 +226,7 @@ h4 .h4highlight {
   height: 3px;
   background-color: #9CAD84;
 }
-.class-card_body p {
+.class-card_body .class-text {
   font-size: clamp(0.875rem, 1.5vw, 1.25rem);
   letter-spacing: 0.1em;
   width: -moz-fit-content;
@@ -311,43 +311,47 @@ h4 .h4highlight {
 }
 
 .icon-container {
-  display: column;
-  justify-content: space-between;
-  align-items: center;
+  width: auto;
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: center center;
+  background-size: cover;
   background-image: url("../img/iconbg.jpg");
-  position: relative;
+  margin: clamp(1.25rem, 5vw, 6.25rem) clamp(1.25rem, 5vw, 12.5rem);
+  padding: clamp(2.5rem, 5vw, 5rem) 0;
 }
 .icon-container .icon-text {
   color: #FFFFFF;
 }
-@media (max-width: 576px) {
-  .icon-container {
-    flex-direction: column;
-    gap: 20px;
-    padding: 20px 0;
-  }
-}
 
 .icon {
+  width: auto;
+  max-width: 1200px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: clamp(16px, 2.5vw, 32px);
-  justify-items: center;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-content: center;
 }
 @media (max-width: 576px) {
   .icon {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px 12px;
+    grid-template-columns: repeat(3, auto);
   }
 }
+.icon {
+  gap: 30px;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 4vw, 5rem) clamp(1rem, 1vw, 2rem);
+}
 .icon .icon-item {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .icon .icon-item img {
-  width: clamp(50px, 7vw, 100px);
-  height: auto;
-  margin-bottom: 12px;
-  display: block;
+  width: clamp(4.7rem, 5vw, 6.25rem);
+}
+.icon .icon-item .icon-text_p {
+  color: #FFFFFF;
+  font-size: clamp(0.875rem, 1.5vw, 1.25rem);
+  font-weight: 300;
+  white-space: nowrap;
+  padding-top: clamp(0.8rem, 1vw, 1rem);
 }/*# sourceMappingURL=style.css.map */

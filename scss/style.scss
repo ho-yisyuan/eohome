@@ -193,7 +193,7 @@ h4 {
       }
     }
 
-    p {
+    .class-text {
       font-size: clamp(0.875rem, 1.5vw, 1.25rem);
       letter-spacing: 0.1em;
       width: fit-content;
@@ -294,50 +294,52 @@ h4 {
 
 //icon
 .icon-container {
-  display: column;
-  justify-content: space-between;
-  //gap: clamp();
-  align-items: center;
-  //padding: clamp(50px, 7vw, 100px) 0;
+  width: auto;
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: center center;
+  background-size: cover;
   background-image: url('../img/iconbg.jpg');
-  position: relative;
+  margin: clamp(1.25rem, 5vw, 6.25rem) clamp(1.25rem, 5vw, 12.5rem);
+  padding: clamp(2.5rem, 5vw, 5rem) 0;
 
   .icon-text {
     color: $color-White;
   }
-
-  @include mobile {
-    flex-direction: column;
-    gap: 20px;
-    padding: 20px 0;
-  }
 }
 
 .icon {
-   display: grid;
-  // 1. 電腦版：橫向平均分成 6 欄（1排6個）
-  grid-template-columns: repeat(6, 1fr);
-  gap: clamp(16px, 2.5vw, 32px);
-  justify-items: center; // 讓每個格子內的圖示與文字自動水平置中
+  width: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  // 電腦版：橫向平均分成 6 欄（1排6個）
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-content: center;
 
-  // 2. 手機版（576px 以下，若想平板就切換可改用 @include tablet）：
-  // 橫向改成 3 欄，6 個項目會自動折行變成「3 × 2」兩排！
   @include mobile {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px 12px; // 第一個數字是「上下兩排的間距」，第二個是「左右相鄰的間距」
+    grid-template-columns: repeat(3, auto);
   }
+
+  gap:30px;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 4vw, 5rem) clamp(1rem, 1vw, 2rem);
+
+
   .icon-item {
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
     img {
-      // 套用剛剛修正好的 clamp 公式：手機 50px ➔ 電腦(1440px) 100px
-      width: clamp(50px, 7vw, 100px);
-      height: auto;
-      margin-bottom: 12px;
-      display: block;
+      width: clamp(4.7rem, 5vw, 6.25rem);
+    }
+
+    .icon-text_p {
+      color: $color-White;
+      font-size: clamp(0.875rem, 1.5vw, 1.25rem);
+      font-weight: 300;
+      white-space: nowrap;
+      padding-top: clamp(0.8rem, 1vw, 1rem);
+
     }
   }
-  }
-
-
+}
