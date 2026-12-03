@@ -301,7 +301,7 @@ h4 {
   background-position: center center;
   background-size: cover;
   background-image: url('../img/iconbg.jpg');
-  margin: clamp(1.25rem, 5vw, 6.25rem) clamp(1.25rem, 5vw, 12.5rem);
+  margin: clamp(1.25rem, 5vw, 6.25rem) clamp(1.25rem, 5vw, 12.5rem) 0;
   padding: clamp(2.5rem, 5vw, 5rem) 0;
 
   .icon-text {
@@ -373,26 +373,29 @@ h4 {
 //此時此刻
 .booking-container {
   position: relative;
-  align-items: center;
-  height: clamp(134px, 24vw, 439px);
-  margin: 400px 0;
+  margin-top: clamp(0px, 10vw, 90px);
   background-repeat: no-repeat;
   background-position: center;
-  background-image: url('../img/bookingbg.jpg');
   background-size: cover;
   display: flex;
-
-
+  justify-content: center;
+  align-items: center;
 
   .booking-center {
+    position: relative;
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 120px;
+    gap: clamp(8px, 8vw, 120px);
+    width: 1200px;
+    margin: 0 60px;
+    z-index: 2;
 
     @include mobile {
-      flex-direction: column;
-      height: clamp(134px, 24vw, 439px);
-      margin: 200px 0;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: center;
+      margin-top: 50px;
     }
   }
 
@@ -404,6 +407,11 @@ h4 {
     color: $color-brown-dark;
     line-height: 1.3;
     letter-spacing: 0.1em;
+
+    @include mobile {
+      text-align: center;
+    }
+
   }
 
   .booking-h4 {
@@ -413,54 +421,27 @@ h4 {
     color: $color-grey;
     line-height: 1.5;
     letter-spacing: 0.1em;
+    margin-bottom: 40px;
+
+    @include mobile {
+      display: block;
+      justify-content: center;
+      text-align: left;
+      width: fit-content;
+
+    }
   }
 
   .booking-woman {
-    margin-left: 40px;
+    display: flex;
+    justify-content: center;
 
     img {
       border-radius: 999px 999px 0 0;
       border: $color-White 2px solid;
       box-shadow: -11px 17px 7.5px $color-shadow;
+      width: clamp(50%, 65vw, 100%);
     }
-
-    //桌機版葉子
-    &::before {
-      content: url('../img/booking-leaf.png');
-      position: absolute;
-      top: -200px; // 負數：往上凸出背景圖片外
-      right: 28%;
-      width: clamp(90px, 12vw, 150px);
-
-      filter: drop-shadow(-11px 17px 7.5px $color-shadow);
-      pointer-events: none;
-      z-index: 3;
-
-      @include mobile {
-        //top: -25px;
-        //right: auto;
-        //left: 80%;
-        //transform: translateX(-50%); // 手機版移到正上方水平置中
-      }
-    }
-
-    // 手機版葉子
-    // &::after {
-    //   content: url('../img/booking-leaf.png');
-    //   display: none; // 桌機版預設不出現
-
-    //   @include mobile {
-    //     display: block;
-    //     position: absolute;
-    //     bottom: -25px; // 負數：往下凸出背景圖片外
-    //     left: 50%;
-    //     transform: translateX(-50%) scaleX(-1); // 水平置中 ＋ 左右鏡射
-    //     filter: drop-shadow(-11px 17px 7.5px $color-shadow);
-    //     pointer-events: none;
-    //     z-index: 3;
-    //   }
-    // }
-
   }
 
   .booking-btn {
@@ -469,11 +450,17 @@ h4 {
     font-family: "Noto Sans TC", sans-serif;
     font-weight: 500;
     font-size: clamp(1rem, 1vw, 1.25rem);
-    padding: clamp(4px, 0.5vw, 8px) clamp(20px, 2.5vw, 32px);
+    padding: 10px 32px;
     letter-spacing: 0.1em;
     border-radius: 999px;
     text-decoration: none;
     transition: all 0.4s ease;
+
+    @include mobile {
+      display: block;
+      width: fit-content;
+      margin: 10px auto 10px;
+    }
 
     &:hover {
       border-radius: 999px;
@@ -484,4 +471,66 @@ h4 {
 
   }
 
+  //葉子元素
+  &::before {
+    content: "";
+    position: absolute;
+    background-image: url('../img/booking-leaf.png');
+    background-repeat: no-repeat;
+    background-position: right top;
+    z-index: 3;
+    pointer-events: none;
+    right: clamp(-100px, calc(11.57vw - 166.67px), 0px);
+    top: clamp(-150px, calc(-8.1vw - 33.33px), -80px);
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(-11px 17px 7.5px $color-shadow);
+    // 桌面至手機的連續縮放
+    background-size: clamp(370px, calc(50.66vw - 129.5px), 600px);
+    transition: transform 0.4s ease;
+
+    // 手機版葉子
+    @include mobile {
+      background-image: url('../img/booking-leaf-phone.png');
+      background-size: 120%;
+      top: -220px;
+      right: 0;
+      left: 0;
+      background-position: center;
+    }
+  }
+
+  // 平板隱藏葉子
+  @media (min-width: 577px) and (max-width: 900px) {
+    &::before {
+      display: none;
+    }
+  }
+
+  //葉子hover效果
+  @media (hover: hover) {
+    &:has(.booking-btn:hover)::before {
+      transform: translate(20px) rotate(-5deg);
+    }
+  }
+
+  //背景橫幅
+  &::after {
+    content: "";
+    position: absolute;
+    background-image: url('../img/bookingbg.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: clamp(250px, 20vw, 400px);
+    pointer-events: none;
+    z-index: 1;
+
+    @include mobile {
+      background-position: center bottom;
+      bottom: 40px;
+      height: clamp(140px, 20vw, 400px);
+    }
+  }
 }

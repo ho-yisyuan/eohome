@@ -1,7 +1,15 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
 }
 
 body {
@@ -10,6 +18,8 @@ body {
   color: #333333;
   background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 img {
@@ -18,7 +28,8 @@ img {
   display: block; // 消除圖片下方預設空白縫隙
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
