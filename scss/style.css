@@ -47,6 +47,10 @@ button {
   cursor: pointer;
 }
 
+.header {
+  background-color: #A4766C;
+}
+
 /* 輪播圖圓點 */
 .carousel-indicators [data-bs-target] {
   width: 10px;
@@ -543,21 +547,59 @@ h4 .h4highlight {
 .goods .goods-text {
   padding-top: clamp(50px, 10vw, 80px);
 }
-.goods .goods-card {
+.goods .goods-container {
   display: flex;
   flex-direction: row;
+}
+.goods .goods-container .goodsarrowPrev {
+  transform: scaleX(-1);
+}
+.goods .goods-container {
+  padding: 0 3.5%;
+}
+.goods .goods-card {
+  gap: 5%;
+  display: flex;
+  flex-direction: row;
+  scrollbar-width: none;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+@media (max-width: 576px) {
+  .goods .goods-card {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .goods .goods-card::-webkit-scrollbar {
+    display: none;
+  }
 }
 .goods .goods-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  flex: 0 0 21.25%;
 }
 .goods .goods-item .goods-ttl {
   color: #A4766C;
+  font-size: clamp(14px, 1vw, 20px);
 }
 .goods .goods-item .goods-price {
   color: #515151;
+  font-size: clamp(14px, 1vw, 20px);
+}
+@media (max-width: 576px) {
+  .goods .goods-item {
+    flex: 0 0 47.5%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
 }
 .goods .goods-btn {
   background-color: #9CAD84;
@@ -566,6 +608,7 @@ h4 .h4highlight {
   font-weight: 500;
   font-size: clamp(1rem, 1vw, 1.25rem);
   padding: 10px 32px;
+  margin: 4% auto;
   letter-spacing: 0.1em;
   border-radius: 999px;
   text-decoration: none;
