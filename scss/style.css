@@ -48,7 +48,81 @@ button {
 }
 
 .header {
+  align-items: center;
   background-color: #A4766C;
+  border-bottom: 2px solid #FFEBCC;
+  padding: 0.5% 5%;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+.header .hamburger {
+  display: none;
+}
+@media (max-width: 768px) {
+  .header .hamburger {
+    display: block;
+    width: 30px;
+    cursor: pointer;
+  }
+  .header .hamburger span {
+    display: block;
+    width: 15px;
+    border-radius: 999px;
+    height: 2px;
+    background-color: #FFFFFF;
+    margin: 4px 0;
+  }
+}
+.header .navbarMenu {
+  display: flex;
+  flex-direction: row;
+  gap: 6%;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+.header .navbarMenu a {
+  color: #FFFFFF;
+  font-weight: 300;
+}
+@media (max-width: 768px) {
+  .header .navbarMenu {
+    display: none;
+  }
+  .header .navbarMenu.active {
+    display: flex;
+  }
+}
+.header .navbarTools {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 5%;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.header .navbarTools .search {
+  color: #515151;
+  background-color: #FFFFFF;
+  border-radius: 999px;
+  width: 200px;
+  align-items: center;
+  font-size: 0.875rem;
+}
+.header .navbarTools .search_img {
+  padding: 4%;
+  flex-shrink: 0;
+}
+.header .navbarTools .search a {
+  color: #ACACAC;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-weight: 500;
+}
+@media (max-width: 768px) {
+  .header .navbarTools .search {
+    display: none;
+  }
 }
 
 /* 輪播圖圓點 */
@@ -548,6 +622,7 @@ h4 .h4highlight {
   padding-top: clamp(50px, 10vw, 80px);
 }
 .goods .goods-container {
+  width: 100%;
   display: flex;
   flex-direction: row;
 }

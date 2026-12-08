@@ -3,10 +3,89 @@
 @use 'mixins' as *;
 
 
-.header{
+.header {
+  align-items: center;
   background-color: $color-brown-dark;
-  a{
-    color: $color-white;
+  border-bottom: 2px solid $color-brown-bright;
+  padding: 0.5% 5%;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+
+  .hamburger {
+    display: none;
+
+    @include tablet {
+      display: block;
+      width: 30px;
+      cursor: pointer;
+
+      span {
+        display: block;
+        width: 15px;
+        border-radius: 999px;
+        height: 2px;
+        background-color: $color-white;
+        margin: 4px 0;
+      }
+    }
+  }
+
+  .navbarMenu {
+    display: flex;
+    flex-direction: row;
+    gap: 6%;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+
+    a {
+      color: $color-white;
+      font-weight: 300;
+    }
+    @include tablet{
+      display: none;
+      &.active{
+        display: flex;
+      }
+      
+    }
+  }
+
+
+
+  .navbarTools {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 5%;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+
+    .search {
+      color: $color-grey;
+      background-color: $color-white;
+      border-radius: 999px;
+      width: 200px;
+      align-items: center;
+      font-size: 0.875rem;
+
+      &_img {
+        padding: 4%;
+        flex-shrink: 0;
+      }
+
+      a {
+        color: $color-grey-light;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        font-weight: 500;
+
+      }
+
+      @include tablet {
+        display: none;
+      }
+    }
   }
 }
 
@@ -95,7 +174,7 @@ h4 {
   letter-spacing: 0.1em;
 
   .h4highlight {
-    color: $color-White;
+    color: $color-white;
   }
 
 
@@ -146,7 +225,7 @@ h4 {
 .class-card {
   flex-shrink: 0;
   width: calc((100% - (var(--card-gap) * 2)) / 3);
-  background-color: $color-White;
+  background-color: $color-white;
   display: flex;
   flex-direction: column;
 
@@ -162,7 +241,7 @@ h4 {
     overflow: hidden;
 
     img {
-      border: $color-White 2px solid;
+      border: $color-white 2px solid;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -216,7 +295,7 @@ h4 {
       margin-top: auto; // 讓按鈕自動推到最底部
       align-self: center; // 按鈕置中
       background-color: $color-green;
-      color: $color-White;
+      color: $color-white;
       font-family: "Noto Sans TC", sans-serif;
       font-weight: 500;
       font-size: clamp(0.875rem, 0.743rem + 0.56vw, 1.25rem);
@@ -313,7 +392,7 @@ h4 {
 
   .icon-text {
     position: relative;
-    color: $color-White;
+    color: $color-white;
     z-index: 2;
   }
 
@@ -367,7 +446,7 @@ h4 {
     }
 
     .icon-text_p {
-      color: $color-White;
+      color: $color-white;
       font-size: clamp(0.875rem, 1.5vw, 1.25rem);
       font-weight: 300;
       white-space: nowrap;
@@ -445,7 +524,7 @@ h4 {
 
     img {
       border-radius: 999px 999px 0 0;
-      border: $color-White 2px solid;
+      border: $color-white 2px solid;
       box-shadow: -11px 17px 7.5px $color-shadow;
       width: clamp(50%, 65vw, 100%);
     }
@@ -453,7 +532,7 @@ h4 {
 
   .booking-btn {
     background-color: $color-green;
-    color: $color-White;
+    color: $color-white;
     font-family: "Noto Sans TC", sans-serif;
     font-weight: 500;
     font-size: clamp(1rem, 1vw, 1.25rem);
@@ -571,7 +650,7 @@ h4 {
     gap: 5%;
     display: flex;
     flex-direction: row;
-    scrollbar-width: none;//隱藏卷軸
+    scrollbar-width: none; //隱藏卷軸
     overflow-x: auto; // NEW 新增：支援水平切換
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
@@ -599,7 +678,7 @@ h4 {
     align-items: center;
     text-align: center;
     flex: 0 0 calc((100% - 15%) / 4);
-    
+
 
 
     .goods-ttl {
@@ -622,7 +701,7 @@ h4 {
 
   .goods-btn {
     background-color: $color-green;
-    color: $color-White;
+    color: $color-white;
     font-family: "Noto Sans TC", sans-serif;
     font-weight: 500;
     font-size: clamp(1rem, 1vw, 1.25rem);
