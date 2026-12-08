@@ -45,10 +45,18 @@
       <div class="navbarTools">
         <a href="#cart"><img src="img/cart.png" alt="購物車"></a>
         <a href="#cart"><img src="img/member.png" alt="會員中心"></a>
+        <!--漢堡選單-->
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="search">
+          <a href="#search"><img src="img/search.png" alt="search" class="search_img">關鍵字搜尋</a>
+        </div>
       </div>
     </div>
   </div>
-
 
   <!-- 輪播圖 -->
   <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
@@ -394,6 +402,13 @@
 
         updateGoodsArrows();
       }
+    });
+
+    //漢堡選單
+    const hamburger = document.querySelector(".hamburger");
+    const navbarMenu = document.querySelector(".navbarMenu");
+    hamburger.addEventListener("click", () => {
+      navbarMenu.classList.toggle("active");
     });
   </script>
 
