@@ -51,9 +51,14 @@ button {
   align-items: center;
   background-color: #A4766C;
   border-bottom: 2px solid #FFEBCC;
-  padding: 0.5% 5%;
+  padding: 1% 5%;
   font-size: 1rem;
   letter-spacing: 0.1em;
+}
+.header .navbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 }
 .header .hamburger {
   display: none;
@@ -76,13 +81,14 @@ button {
 .header .navbarMenu {
   display: flex;
   flex-direction: row;
-  gap: 6%;
+  gap: 2%;
   white-space: nowrap;
   flex-wrap: nowrap;
 }
 .header .navbarMenu a {
   color: #FFFFFF;
   font-weight: 300;
+  font-size: clamp(1rem, 1vw, 0.875rem);
 }
 @media (max-width: 768px) {
   .header .navbarMenu {
@@ -126,17 +132,14 @@ button {
 }
 
 /* 輪播圖圓點 */
-.carousel-indicators [data-bs-target] {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 0;
-  margin: 10px;
-  opacity: 0.5;
-}
-
-.carousel-indicators .active {
-  opacity: 1;
+.carousel {
+  display: flex;
+  background-color: #F8F3ED;
+  width: 100%;
+  height: clamp(697px, 100vw, 390px);
+  color: #A4766C;
+  align-items: center;
+  justify-content: center;
 }
 
 body {
@@ -625,6 +628,7 @@ h4 .h4highlight {
   width: 100%;
   display: flex;
   flex-direction: row;
+  justify-content: center;
 }
 .goods .goods-container .goodsarrowPrev {
   transform: scaleX(-1);
