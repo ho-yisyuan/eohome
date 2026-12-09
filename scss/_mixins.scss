@@ -1,3 +1,9 @@
+@mixin desktop {
+  @media (max-width: 1200px) {
+    @content;
+  }
+}
+
 // 平板以下 (768px)
 @mixin tablet {
   @media (max-width: 768px) {
