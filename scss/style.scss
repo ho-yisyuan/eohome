@@ -755,7 +755,7 @@ h4 {
   justify-content: center;
   align-items: center;
   background: $color-bg;
-  margin-top: 100px;
+  margin: 100px 0 65px;
 
   .goods-text {
     padding-top: clamp(50px, 10vw, 80px);
@@ -896,46 +896,44 @@ h4 {
 
 //news
 .news {
-  margin: 6%;
+  margin: 0 5% 10%;
+  @include tablet{
+    margin: 0 5% 27%;
+  }
   display: flex;
   flex-direction: row;
   justify-content: center;
   position: relative;
 
-
-  @include tablet {
-    flex-direction: column;
-  }
-
   .news-container {
+    display: grid;
+    grid-template-columns: 20% 1fr;
     width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 5%;
 
     @include tablet {
-      display: flex;
-      flex-direction: column;
-
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 10%;
     }
   }
 
   .news-carousel {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    justify-items: center;
   }
 
   .news-item {
-    display: flex;
-    flex-direction: row;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 15% 1fr;
     justify-content: center;
     align-items: center;
-    padding: 2% 0;
-    gap: 2%;
+    padding: 1.3% 0;
+    gap: 1%;
+
+    @include mobile {
+      gap: 8%;
+    }
   }
 
   .newsttl {
@@ -945,7 +943,6 @@ h4 {
     background-color: $color-brown-dark;
     display: flex;
     justify-content: center;
-    justify-items: center;
     align-items: center;
     font-family: "Noto Serif TC", serif;
     font-weight: 500;
@@ -954,19 +951,167 @@ h4 {
     color: $color-white;
     letter-spacing: 0.08em;
     flex-shrink: 0;
+    justify-self: center;
+    align-self: center;
+    transition: background-color 0.3s ease;
   }
 
-  .news-text.news-date {
+  .news-text,
+  .news-date {
     color: $color-grey;
     letter-spacing: 0.08em;
     font-size: clamp(14px, 1vw, 20px);
-    padding-right: 5%;
   }
 
   .more-btn {
     position: absolute;
     right: 4%;
-    bottom: -10%;
-    flex-shrink: 0
+    bottom: -35%;
+    flex-shrink: 0;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    font-size: clamp(14px, 1vw, 20px);
+    color: $color-brown-dark;
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 100px;
+      height: 12px;
+      margin-left: 8px;
+      vertical-align: middle;
+      transition: transform 0.3s ease;
+      mask: url("../img/newsarrow.svg") no-repeat center / contain;
+      background-color: currentColor;
+    }
+
+    &:hover::after {
+      transform: translateX(8px);
+    }
+  }
+}
+
+//按鈕跟標題變色效果
+.news:has(.more-btn:hover) {
+
+  .more-btn {
+    color: $color-green;
+  }
+
+  .newsttl {
+    background-color: $color-green;
+  }
+}
+
+.footer {
+  background-image: url(../img/footerbg.svg);
+  @include tablet{
+    background-image: url(../img/footerbg-phone.svg);
+  }
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size:auto 100%;
+  font-family: "Noto Sans TC", sans-serif;
+
+  p {
+    font-size: 0.875rem;
+    font-weight: 300;
+    letter-spacing: 0.08rem;
+    text-align: center;
+    color: $color-brown-bright;
+    padding: 0 0 10px;
+  }
+
+  hr {
+    border: none;
+    width: 80%;
+    margin: 10px auto;
+    border-top: 1px solid $color-brown-bright;
+  }
+}
+
+.footer-container {
+  width: 80%;
+  padding: 6%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-self: center;
+  gap: 5%;
+
+  .footer-text {
+    //outline: 1px solid rgb(103, 139, 46);
+    color: $color-white;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.1rem;
+    line-height: 1.5;
+  }
+
+  .footer-btn {
+    //outline: 1px solid rgb(60, 46, 139);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    color: $color-brown-dark;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.1rem;
+    text-align: center;
+
+
+    .reserve-btn,
+    .hotgoods {
+      background-color: $color-brown-bright;
+      width: 85px;
+      height: 85px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+
+  .follow-btn {
+    //outline: 1px solid rgb(46, 133, 139);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "followttl followttl followttl"
+      "ig-btn line-btn fb-btn"
+    ;
+  }
+
+  .followttl {
+    grid-area: followttl;
+    color: $color-white;
+    font-size: 1.25rem;
+    font-weight: 300;
+    letter-spacing: 0.13rem;
+  }
+
+  .ig-btn {
+    grid-area: ig-btn;
+  }
+
+  .line-btn {
+    grid-area: line-btn;
+  }
+
+  .fb-btn {
+    grid-area: fb-btn;
+  }
+
+  @include tablet {
+    padding-top: 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+
+    .followttl,
+    .footer-btn {
+      display: none;
+    }
   }
 }
