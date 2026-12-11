@@ -52,7 +52,7 @@ h4 {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
+  z-index: 1000;
   align-items: center;
   background-color: $color-brown-dark;
   border-bottom: 2px solid $color-brown-bright;
@@ -74,6 +74,7 @@ h4 {
     padding-left: 1%;
   }
 
+  // 三 X 動畫
   .hamburger {
     display: none;
 
@@ -110,18 +111,184 @@ h4 {
   }
 
   .navbarMenu {
+    font-family: "Noto Sans TC",
+      sans-serif;
     display: flex;
     flex-direction: row;
     gap: clamp(20px, 1.5vw, 35px);
     white-space: nowrap;
     flex-wrap: nowrap;
 
+    // 導覽選單
+    .Menu {
+      display: flex;
+      flex-direction: row;
+      gap: clamp(20px, 1.5vw, 35px);
+      white-space: nowrap;
+      flex-wrap: nowrap;
+
+      @include desktop {
+        display: grid;
+        grid-template-columns: max-content max-content;
+        column-gap: 50%;
+        row-gap: 40px;
+        justify-content: center;
+      }
+
+    }
+
+    .tablet-nav {
+      display: none;
+
+      @include desktop {
+        width: 60%;
+        display: block;
+
+        .menuig-btn,
+        .menuline-btn,
+        .menufb-btn {
+          transition: transform 0.3s ease;
+
+          &:hover {
+            transform: translateY(-8px);
+          }
+        }
+
+        &::before {
+          content: "";
+          display: block;
+          width: 100%;
+          height: 1px;
+          background-color: $color-brown-dark;
+          margin-top: 10%;
+        }
+      }
+
+      @include mobile {
+        display: none;
+      }
+
+      .menufollow-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 20px;
+        margin-top: 15%;
+
+        .menuig-btn,
+        .menuline-btn,
+        .menufb-btn {
+          img {
+            filter: brightness(0) saturate(100%) invert(52%) sepia(12%) saturate(1000%) hue-rotate(322deg) brightness(90%) contrast(85%);
+          }
+        }
+      }
+
+    }
+
+    .mobile-nav-container {
+      background-color: $color-brown-dark;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: relative;
+
+      @include mobile {
+        display: block;
+        width: 100%;
+
+        hr {
+          border: none;
+          width: 75%;
+          margin: 10px auto;
+          border-top: 1px solid $color-brown-bright;
+        }
+
+        .mobile-nav-wave {
+          z-index: 0;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 220px;
+
+          svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+          }
+
+          @include mobile {
+            height: 120px;
+            bottom: 80px;
+          }
+        }
+
+        .copyright {
+          font-size: 0.75rem;
+          font-weight: 300;
+          letter-spacing: 0.08rem;
+          text-align: center;
+          color: $color-brown-bright;
+          padding: 0 0 10px;
+          text-align: center;
+        }
+
+        .mobile-nav-text {
+          position: relative;
+          font-size: 0.875rem;
+          font-weight: 300;
+          letter-spacing: 0.08rem;
+          text-align: center;
+          color: $color-white;
+          padding: 0 0 10px;
+          text-align: center;
+          z-index: 3;
+        }
+
+        .mobile-nav-btn {
+          margin: 10% 0 20%;
+          display: grid;
+          grid-template-columns: max-content max-content max-content;
+          justify-content: center;
+          column-gap: 10%;
+          color: $color-white;
+          font-size: 1rem;
+          font-weight: 500;
+          letter-spacing: 0.1rem;
+          text-align: center;
+          place-items: center;
+
+          .mobile-nav-reserve-btn,
+          .mobile-nav-hotgoods-btn,
+          .mobile-nav-booking-btn {
+            background-color: $color-green;
+            width: 70px;
+            height: 70px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 12px;
+            line-height: 1.3;
+            transition: transform 0.3s ease;
+
+            &:hover {
+              transform: translateY(-8px);
+            }
+          }
+        }
+      }
+    }
 
     a {
+      position: relative;
       color: $color-white;
       font-weight: 300;
       font-size: clamp(1rem, 1vw, 0.875rem);
-      position: relative;
 
       &::after {
         content: "";
@@ -145,59 +312,44 @@ h4 {
 
     }
 
+    // 漢堡選單
     @include desktop {
       display: none;
 
-      //下拉選單
       &.active {
-        display: grid;
-        grid-template-columns: repeat(2, 35%);
-        justify-content: center;
-        justify-items: center;
-        align-content: start;
-        gap: 40px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
         position: fixed;
         top: 0;
         bottom: 0;
         right: 0;
         width: 50%;
+        padding-top: 10%;
+        box-shadow: 0 5px 10px $color-shadow;
+        height: 100vh;
+        height: 100dvh;
 
         @include mobile {
           width: 100%;
         }
 
-        padding: 60px 10px 50px;
         background-color: $color-bg;
-        z-index: 10;
 
+        // 漢堡選單menu顏色
         a {
-          position: relative;
           color: $color-brown-dark;
           font-weight: 500;
-          align-items: center;
-          text-align: center;
-
-          &::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -6px;
-            width: 0;
-            height: 1px;
-            background-color: $color-white;
-            transition: width 0.3s ease;
-          }
 
           &:hover {
             color: $color-green;
 
             &::after {
-              width: 100%;
               background-color: $color-green;
             }
           }
         }
-
       }
 
     }
@@ -414,7 +566,7 @@ h4 {
       font-family: "Noto Sans TC", sans-serif;
       font-weight: 300;
       color: $color-grey;
-      margin-top: 0px;
+      margin: 0 0 10%;
     }
 
     .class-card_btn {
@@ -896,10 +1048,16 @@ h4 {
 
 //news
 .news {
-  margin: 0 5% 10%;
-  @include tablet{
-    margin: 0 5% 27%;
+  margin: 5% 5% 13%;
+
+  @include desktop {
+    margin: 0 5% 20%;
   }
+
+  @include mobile {
+    margin: 0 5% 35%;
+  }
+
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -972,6 +1130,7 @@ h4 {
     letter-spacing: 0.08em;
     font-size: clamp(14px, 1vw, 20px);
     color: $color-brown-dark;
+    z-index: 2;
 
     &::after {
       content: "";
@@ -986,6 +1145,11 @@ h4 {
     }
 
     &:hover::after {
+      transform: translateX(8px);
+    }
+
+    //手機板hover
+    &:active::after {
       transform: translateX(8px);
     }
   }
@@ -1003,15 +1167,34 @@ h4 {
   }
 }
 
+
 .footer {
-  background-image: url(../img/footerbg.svg);
-  @include tablet{
-    background-image: url(../img/footerbg-phone.svg);
+  position: relative;
+  background-color: $color-brown-dark;
+
+
+  .footer-wave {
+    z-index: 0;
+    position: absolute;
+    top: -150px;
+    left: 0;
+    width: 100%;
+    height: 220px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    @include tablet {
+      height: 120px;
+      top: -80px;
+    }
   }
-  background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size:auto 100%;
-  font-family: "Noto Sans TC", sans-serif;
+
+  font-family: "Noto Sans TC",
+  sans-serif;
 
   p {
     font-size: 0.875rem;
@@ -1031,15 +1214,22 @@ h4 {
 }
 
 .footer-container {
-  width: 80%;
-  padding: 6%;
+  position: relative;
+  width: 60%;
+
+  @include desktop {
+    width: 80%;
+  }
+
+  padding: 0 0 2%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  justify-self: center;
+  margin: 0 auto;
   gap: 5%;
+  z-index: 1;
+  align-items: center;
 
   .footer-text {
-    //outline: 1px solid rgb(103, 139, 46);
     color: $color-white;
     font-size: 1rem;
     font-weight: 300;
@@ -1048,18 +1238,19 @@ h4 {
   }
 
   .footer-btn {
-    //outline: 1px solid rgb(60, 46, 139);
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: max-content max-content;
+    justify-content: center;
+    column-gap: 10%;
     color: $color-brown-dark;
     font-size: 1.25rem;
     font-weight: 500;
     letter-spacing: 0.1rem;
     text-align: center;
-
+    place-items: center;
 
     .reserve-btn,
-    .hotgoods {
+    .hotgoods-btn {
       background-color: $color-brown-bright;
       width: 85px;
       height: 85px;
@@ -1068,17 +1259,29 @@ h4 {
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
+      padding: 12px;
+      line-height: 1.3;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-8px);
+      }
     }
   }
 
   .follow-btn {
-    //outline: 1px solid rgb(46, 133, 139);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: max-content max-content max-content;
+    column-gap: 10%;
     grid-template-areas:
       "followttl followttl followttl"
       "ig-btn line-btn fb-btn"
     ;
+
+    @include tablet {
+      place-items: center;
+      padding-bottom: 3%;
+    }
   }
 
   .followttl {
@@ -1087,18 +1290,34 @@ h4 {
     font-size: 1.25rem;
     font-weight: 300;
     letter-spacing: 0.13rem;
+    padding-bottom: 4%;
   }
 
   .ig-btn {
     grid-area: ig-btn;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
   }
 
   .line-btn {
     grid-area: line-btn;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
   }
 
   .fb-btn {
     grid-area: fb-btn;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
   }
 
   @include tablet {
@@ -1114,4 +1333,68 @@ h4 {
       display: none;
     }
   }
+}
+
+//top
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: fixed;
+  right: 3%;
+  bottom: 3%;
+  z-index: 999;
+
+  .booking-btn,
+  .call-btn {
+    display: none;
+  }
+
+  @include mobile {
+
+    .booking-btn,
+    .call-btn {
+      display: block;
+    }
+  }
+
+  .booking-btn,
+  .call-btn,
+  .gotop {
+    background-color: $color-green;
+    width: 50px;
+    height: 50px;
+    border-radius: 999px;
+    font-weight: 300;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    white-space: wrap;
+    text-align: center;
+    color: $color-white;
+    padding: 10%;
+  }
+
+  .gotop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8px;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-8px);
+    }
+  }
+
+  .top-arrow {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid white;
+    border-right: 1px solid white;
+    transform: rotate(-45deg);
+  }
+
 }

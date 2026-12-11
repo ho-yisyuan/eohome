@@ -39,6 +39,8 @@ a {
 }
 
 button {
+  all: unset;
+  box-sizing: border-box;
   font: inherit;
   border: none;
   background: none;
