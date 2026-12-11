@@ -121,3 +121,13 @@ function updateMenuPosition() {
 }
 updateMenuPosition();
 window.addEventListener("resize", updateMenuPosition);
+
+//top
+const gotop = document.querySelector(".gotop");
+
+gotop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
