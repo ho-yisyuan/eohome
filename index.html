@@ -21,6 +21,7 @@
   <link href="scss/style.css?v=2" rel="stylesheet">
 
   <title>EO HOME SPA</title>
+  <link rel="icon" type="image/svg" href="img/logoicon.svg">
 </head>
 
 <body>
@@ -29,17 +30,54 @@
     <div class="navbar">
       <!--logo-->
       <a href="#logo" class="navbarLogo">
-        <img src="img/logo.png" alt="eo home spa logo">
+        <img src="img/logo.svg" alt="eo home spa logo">
       </a>
       <!--選單內容-->
       <div class="navbarMenu">
-        <a href="#new">最新消息</a>
-        <a href="#new">關於空間</a>
-        <a href="#new">課程介紹</a>
-        <a href="#new">商品分類 </a>
-        <a href="#new">來店須知</a>
-        <a href="#new">服務據點</a>
-        <a href="#new">聯絡我們</a>
+        <div class="Menu">
+          <a href="#new">最新消息</a>
+          <a href="#new">關於空間</a>
+          <a href="#new">課程介紹</a>
+          <a href="#new">商品分類 </a>
+          <a href="#new">來店須知</a>
+          <a href="#new">服務據點</a>
+          <a href="#new">聯絡我們</a>
+        </div>
+        <div class="tablet-nav">
+          <div class="menufollow-btn">
+            <button class="menuig-btn"><img src="img/ig.svg" alt="ig"></button>
+            <button class="menuline-btn"><img src="img/line.svg" alt="line"></button>
+            <button class="menufb-btn"><img src="img/fb.svg" alt="fb"></button>
+          </div>
+        </div>
+        <div class="mobile-nav">
+          <div class="mobile-nav-btn">
+            <button class="mobile-nav-reserve-btn">線上<br>預約</button>
+            <button class="mobile-nav-booking-btn">來電<br>預約</button>
+            <button class="mobile-nav-hotgoods-btn">熱銷<br>商品</button>
+          </div>
+          <div class="mobile-nav-container">
+            <div class="mobile-nav-text">
+              營業時間：08:00AM - 22:00PM<br>
+              地址:408 台中市南屯區公益路二段 777 號<br>
+            </div>
+            <div class="copyright">
+              <hr>
+              <p class="copyright">Copyright © 2023 EO HOME SPA</p>
+            </div>
+            <div class="mobile-nav-wave">
+              <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+                <path d="
+       M0 50
+      C580 0, 600 220, 1440 50
+      L1440 220
+      L0 220
+      Z
+    " fill="#A4766C" />
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
       <!--功能圖示-->
       <div class="navbarTools">
@@ -56,6 +94,7 @@
           <span>關鍵字搜尋</span>
         </div>
       </div>
+
     </div>
   </div>
 
@@ -328,20 +367,38 @@
         地址:408 台中市南屯區公益路二段 777 號<br>
       </div>
       <div class="footer-btn">
-        <div class="reserve-btn">線上預約</div>
-        <div class="hotgoods">熱銷商品</div>
+        <button class="reserve-btn">線上預約</button>
+        <button class="hotgoods-btn">熱銷商品</button>
       </div>
       <div class="follow-btn">
         <div class="followttl">FOLLOW US</div>
-        <div class="ig-btn"><img src="img/ig.svg" alt="ig"></div>
-        <div class="line-btn"><img src="img/line.svg" alt="line"></div>
-        <div class="fb-btn"><img src="img/fb.svg" alt="fb"></div>
+        <button class="ig-btn"><img src="img/ig.svg" alt="ig"></button>
+        <button class="line-btn"><img src="img/line.svg" alt="line"></button>
+        <button class="fb-btn"><img src="img/fb.svg" alt="fb"></button>
       </div>
     </div>
     <div class="copyright">
       <hr>
       <p class="copyright">Copyright © 2023 EO HOME SPA</p>
     </div>
+    <div class="footer-wave">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path d="
+       M0 50
+      C580 0, 600 220, 1440 50
+      L1440 220
+      L0 220
+      Z
+    " fill="#A4766C" />
+      </svg>
+    </div>
+  </div>
+
+  <!--top按鈕-->
+  <div class="top">
+    <button class="booking-btn">線上預約</button>
+    <button class="call-btn">來電預約</button>
+    <button class="gotop"><span class="top-arrow"></span>TOP</button>
   </div>
 
   <!-- Optional JavaScript; choose one of the two! -->
